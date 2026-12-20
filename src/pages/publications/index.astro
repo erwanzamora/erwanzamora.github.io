@@ -1,0 +1,46 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Publication from '../../components/Publication.astro';
+import { GROUPS } from '../../lib/bibliography';
+
+const me = (await getEntry('profile', 'profile'))!.data.bibName;
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+const groups = [
+  ...GROUPS.map((g) => ({ ...g, items: pubs.filter((p) => p.data.type === g.type) })),
+  { type: 'other', title: 'Other', items: pubs.filter((p) => !GROUPS.some((g) => g.type === p.data.type)) },
+].filter((g) => g.items.length > 0);
+
+const talks = (await getCollection('talks')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const month = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Publications" description="Journal articles, conference proceedings and talks.">
+  <h1>Publications</h1>
+  <p class="lead">Also available as a <a href={`${base}/publications.bib`}>BibTeX file</a>.</p>
+
+  {groups.map((g) => (
+    <section aria-labelledby={`${g.type}-title`}>
+      <h2 class="section-title" id={`${g.type}-title`}>{g.title}</h2>
+      <ol class="pubs" role="list">
+        {g.items.map((pub) => <Publication id={pub.id} data={pub.data} me={me} />)}
+      </ol>
+    </section>
+  ))}
+
+  {talks.length > 0 && (
+    <section aria-labelledby="talks-title">
+      <h2 class="section-title" id="talks-title">Talks</h2>
+      <ol class="pubs" role="list">
+        {talks.map((t) => (
+          <li id={t.id}>
+            <p class="pub-title">{t.data.title}</p>
+            <p class="pub-authors">{t.data.authors}</p>
+            <p class="pub-venue">{t.data.event}, {t.data.place}, <time datetime={t.data.date}>{month(t.data.date)}</time></p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+</Base>

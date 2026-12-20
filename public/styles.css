@@ -1,0 +1,201 @@
+/*
+ * Same design as mockups/home, written for old engines.
+ * The base rules use CSS that Firefox 4 / Chromium 15 understand: literal colours,
+ * block and inline layout, one column. Later features (flexbox, grid, clamp,
+ * prefers-color-scheme, text-decoration-thickness) only refine that layout;
+ * an engine that ignores them still shows all content and all navigation.
+ */
+
+header, nav, main, section, article, footer, figure, figcaption { display: block; }
+
+*, *:before, *:after {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fcfcfb;
+  color: #1b1d21;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+a { color: #1d5aa3; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus { outline: 2px solid #1d5aa3; outline-offset: 2px; }
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: -9999px;
+  padding: 0.5rem 0.75rem;
+  background: #fcfcfb;
+  border: 2px solid #1d5aa3;
+  z-index: 10;
+}
+.skip-link:focus { left: 1.25rem; }
+
+/* Header: name, then the menu on the next line; side by side when flex-wrap exists. */
+.site-header { border-bottom: 1px solid #e2e2de; }
+.header-inner { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+
+.site-name {
+  display: inline-block;
+  padding: 0.5rem 0;
+  margin-right: 1.5rem;
+  color: #1b1d21;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-list { margin: 0; padding: 0; list-style: none; }
+.nav-list li { display: inline; margin-right: 1.25rem; }
+.nav-list li:last-child { margin-right: 0; }
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: #555a62;
+  text-decoration: none;
+}
+.nav-list a:hover { color: #1b1d21; }
+.nav-list a[aria-current="page"] {
+  color: #1b1d21;
+  text-decoration: underline;
+  text-decoration-color: #1d5aa3;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+@supports (display: flex) and (flex-wrap: wrap) {
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Main */
+main.wrap { padding: 3rem 1.25rem 4rem; }
+main:focus { outline: none; }
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 2.25rem;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.intro h1 { margin-bottom: 0; }
+
+h2 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+
+.lead, .role { color: #555a62; }
+.role { margin: 0.4rem 0 0; font-size: 1.125rem; }
+
+.contact {
+  margin: 0.75rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.contact li { display: inline-block; margin-right: 1.25rem; }
+.contact a { display: inline-block; padding: 0.25rem 0; }
+
+section { margin-top: 2.75rem; }
+.intro { margin-top: 0; }
+
+.section-title {
+  margin: 0 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e2e2de;
+  color: #555a62;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tags { margin: 0; padding: 0; list-style: none; }
+.tags li {
+  display: inline-block;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #eef1f5;
+  font-size: 0.9rem;
+}
+
+.pubs { margin: 0; padding: 0; list-style: none; }
+.pubs li + li { margin-top: 1.25rem; }
+.pubs p { margin: 0; }
+.pub-title { font-weight: 600; line-height: 1.4; }
+.pub-authors, .pub-venue { color: #555a62; font-size: 0.95rem; }
+.me { color: #1b1d21; font-weight: 600; }
+.doi { word-wrap: break-word; overflow-wrap: anywhere; }
+.more { margin: 1.5rem 0 0; }
+
+/* Projects: question / method / result */
+.project {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e2de;
+}
+.meta { margin: 0 0 1rem; color: #555a62; font-size: 0.95rem; }
+.qmr { margin: 0; }
+.qmr dt {
+  color: #555a62;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.qmr dd { margin: 0 0 0.75rem; }
+.related { margin: 0.5rem 0 0; font-size: 0.95rem; }
+
+@supports (display: grid) {
+  @media (min-width: 40em) {
+    .qmr { display: grid; grid-template-columns: 7rem 1fr; }
+    .qmr dt { padding-top: 0.2rem; }
+  }
+}
+
+/* Text still to be written; check-release blocks deployment while it exists. */
+.todo { padding: 0 0.25rem; background: #fff1b8; color: #1b1d21; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid #e2e2de;
+  color: #555a62;
+  font-size: 0.875rem;
+}
+.site-footer p { margin: 0; padding: 1.5rem 0; }
+
+/* Dark theme, for engines that know the preference. */
+@media (prefers-color-scheme: dark) {
+  body, .skip-link { background: #131518; color: #e6e7e9; }
+  a { color: #8db9f5; }
+  a:focus, .skip-link { outline-color: #8db9f5; border-color: #8db9f5; }
+  .site-name, .nav-list a:hover, .nav-list a[aria-current="page"], .me { color: #e6e7e9; }
+  .nav-list a[aria-current="page"] { text-decoration-color: #8db9f5; }
+  .nav-list a, .lead, .role, .section-title, .pub-authors, .pub-venue, .meta, .qmr dt, .site-footer { color: #a4a9b1; }
+  .site-header, .section-title, .project, .site-footer { border-color: #2b2f35; }
+  .tags li { background: #1e2227; }
+  .todo { background: #4d3f0a; color: #fff6d6; }
+}

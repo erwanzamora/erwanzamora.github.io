@@ -1,0 +1,62 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const profile = (await getEntry('profile', 'profile'))!.data;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (path: string) => `${base}${path}`;
+const here = Astro.url.pathname;
+
+const nav = [
+  { label: 'Research', path: '/research/' },
+  { label: 'Publications', path: '/publications/' },
+  { label: 'Pedagogy', path: '/pedagogy/' },
+  { label: 'Side Projects', path: '/side-projects/' },
+];
+const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{title ? `${title} · ${profile.name}` : profile.name}</title>
+  <meta name="description" content={description}>
+  <link rel="icon" href={href('/favicon.ico')}>
+  <link rel="stylesheet" href={href('/styles.css')}>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href={href('/')} aria-current={here === href('/') ? 'page' : undefined}>{profile.name}</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          {nav.map((item) => (
+            <li><a href={href(item.path)} aria-current={here === href(item.path) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {/* tabindex="-1": some old engines only move keyboard focus to a skip-link target that is focusable */}
+  <main id="content" class="wrap" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© {new Date().getFullYear()} {profile.name} · Last updated {updated}</p>
+    </div>
+  </footer>
+</body>
+</html>

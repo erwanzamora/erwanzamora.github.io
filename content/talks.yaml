@@ -1,0 +1,28 @@
+# Talks, newest first on the page whatever the order here. date: YYYY-MM
+- id: parcfd2025-cuda-openacc
+  date: 2025-11
+  title: An effective comparison of CUDA vs. OpenACC implementation of a Lattice Boltzmann kernel on multi-GPU for large scale simulations
+  authors: N. Taibi, E. Zamora-Medina, C. Junqueira-Junior, S. Marié
+  event: ParCFD
+  place: Merida, Mexico
+
+- id: parcfd2025-realtime
+  date: 2025-11
+  title: On the application of LBM implementation on GPU for real-time simulations
+  authors: E. Zamora-Medina, N. Alferez, S. Marié
+  event: ParCFD
+  place: Merida, Mexico
+
+- id: lbmwg2025
+  date: 2025-10
+  title: An efficient Lattice Boltzmann propagation scheme on multi-GPU for 3D real-time aerodynamical large-scale simulations
+  authors: E. Zamora-Medina, N. Alferez, S. Marié
+  event: LBM Working Group seminar
+  place: Université Paris-Saclay, France
+
+- id: cfm2025
+  date: 2025-08
+  title: A Lattice Boltzmann kernel on GPU for real-time 3D aerodynamical digital twin
+  authors: E. Zamora-Medina, N. Alferez, S. Marié
+  event: Congrès Français de Mécanique (oral presentation)
+  place: Metz, France

@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Project from '../../components/Project.astro';
+
+const entries = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Research" description="Research projects: question, method and result.">
+  <h1>Research</h1>
+  {entries.map((entry) => <Project entry={entry} />)}
+</Base>

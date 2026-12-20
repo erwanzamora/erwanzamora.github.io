@@ -1,0 +1,50 @@
+---
+import type { Author } from '../lib/bibliography';
+import { sameName } from '../lib/bibliography';
+
+interface Props {
+  id: string;
+  data: {
+    type: string;
+    title: string;
+    authors: Author[];
+    year: number;
+    venue?: string;
+    volume?: string;
+    issue?: string;
+    pages?: string;
+    doi?: string;
+    url?: string;
+    note?: string;
+  };
+  me: string;
+}
+
+const { id, data, me } = Astro.props;
+const volume = data.volume ? `${data.volume}${data.issue ? `(${data.issue})` : ''}` : undefined;
+const details = [volume, data.pages].filter(Boolean).join(', ');
+const unpublished = data.type === 'manuscript';
+---
+<li id={id}>
+  <p class="pub-title">{data.title}</p>
+  <p class="pub-authors">
+    {data.authors.map((a, i) => (
+      <Fragment>
+        {i > 0 && ', '}
+        {sameName(a.family, me)
+          ? <strong class="me">{a.given} {a.family}</strong>
+          : `${a.given} ${a.family}`}
+      </Fragment>
+    ))}
+  </p>
+  <p class="pub-venue">
+    {unpublished
+      ? <Fragment>{data.note ?? 'Unpublished'}</Fragment>
+      : <Fragment>
+          {data.venue && <cite>{data.venue}</cite>}{details && ` ${details}`}{data.venue && ', '}{data.year}
+        </Fragment>}
+    {/* The full address is the link text: readable by every screen reader, old or new (Crossref display guideline). */}
+    {data.doi && <Fragment> · <a class="doi" href={`https://doi.org/${data.doi}`}>https://doi.org/{data.doi}</a></Fragment>}
+    {data.url && !data.doi && <Fragment> · <a class="doi" href={data.url}>{data.url}</a></Fragment>}
+  </p>
+</li>
