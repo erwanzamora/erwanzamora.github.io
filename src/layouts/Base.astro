@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import { SECTIONS, publishedEntries } from '../lib/sections';
 
 interface Props {
   title?: string;
@@ -19,6 +20,11 @@ const nav = [
   { label: 'Pedagogy', path: '/pedagogy/' },
   { label: 'Side Projects', path: '/side-projects/' },
 ];
+const empty = new Set<string>();
+for (const section of SECTIONS) {
+  if ((await publishedEntries(section.collection)).length === 0) empty.add(`/${section.slug}/`);
+}
+const menu = nav.filter((item) => !empty.has(item.path));
 const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
 <!doctype html>
@@ -40,7 +46,7 @@ const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'n
       <a class="site-name" href={href('/')} aria-current={here === href('/') ? 'page' : undefined}>{profile.name}</a>
       <nav aria-label="Main">
         <ul class="nav-list">
-          {nav.map((item) => (
+          {menu.map((item) => (
             <li><a href={href(item.path)} aria-current={here === href(item.path) ? 'page' : undefined}>{item.label}</a></li>
           ))}
         </ul>

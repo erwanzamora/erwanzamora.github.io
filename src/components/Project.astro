@@ -27,8 +27,7 @@ const field = (text: string) => (text.startsWith('TODO') ? 'todo' : undefined);
     <dd class={field(data.question)}>{data.question}</dd>
     <dt>Method</dt>
     <dd class={field(data.method)}>{data.method}</dd>
-    <dt>Result</dt>
-    <dd class={field(data.result)}>{data.result}</dd>
+    {data.result && <Fragment><dt>Result</dt><dd class={field(data.result)}>{data.result}</dd></Fragment>}
   </dl>
   {related.length > 0 && (
     <p class="related">Publications:{' '}

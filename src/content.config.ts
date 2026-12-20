@@ -27,10 +27,13 @@ const project = z.object({
   period: z.coerce.string(),
   question: z.string().min(1),
   method: z.string().min(1),
-  result: z.string().min(1),
+  // Optional: the Result row is left out until it is written.
+  result: z.string().min(1).optional(),
   publications: z.array(z.string()).default([]),
   links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
   order: z.number().default(100),
+  // A draft stays out of the site; a section with only drafts has no page.
+  draft: z.boolean().default(false),
 });
 
 // Files starting with "_" (templates) are ignored.

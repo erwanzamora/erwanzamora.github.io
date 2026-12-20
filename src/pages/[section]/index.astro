@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Project from '../../components/Project.astro';
+import { SECTIONS, publishedEntries } from '../../lib/sections';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const section of SECTIONS) {
+    const entries = await publishedEntries(section.collection);
+    if (entries.length > 0) paths.push({ params: { section: section.slug }, props: { section, entries } });
+  }
+  return paths;
+}
+
+const { section, entries } = Astro.props;
+---
+<Base title={section.title} description={section.description}>
+  <h1>{section.title}</h1>
+  {entries.map((entry) => <Project entry={entry} />)}
+</Base>
