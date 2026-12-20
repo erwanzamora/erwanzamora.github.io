@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, relative, extname } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const DIST = 'dist';
+const DIST = process.env.DIST ?? 'dist';
 const BASE = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
 const JS_ALLOWED = /^simulation\//;
 
