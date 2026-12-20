@@ -4,6 +4,7 @@ role: Post-doctoral researcher
 orcid: 0009-0009-2197-609X
 # Usernames, without the leading @.
 gitlab: erwanzamora
+github: astro-wan
 # Family name as written in publications.bib, used to highlight it in author lists.
 bibName: Zamora Medina
 interests:
