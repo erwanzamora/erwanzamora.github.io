@@ -3,15 +3,15 @@
   date: 2025-11
   title: An effective comparison of CUDA vs. OpenACC implementation of a Lattice Boltzmann kernel on multi-GPU for large scale simulations
   authors: N. Taibi, E. Zamora-Medina, C. Junqueira-Junior, S. Marié
-  event: ParCFD
-  place: Merida, Mexico
+  event: ParCFD 2025, International Conference on Parallel Computational Fluid Dynamics
+  place: Mérida, Mexico
 
 - id: parcfd2025-realtime
   date: 2025-11
   title: On the application of LBM implementation on GPU for real-time simulations
   authors: E. Zamora-Medina, N. Alferez, S. Marié
-  event: ParCFD
-  place: Merida, Mexico
+  event: ParCFD 2025, International Conference on Parallel Computational Fluid Dynamics
+  place: Mérida, Mexico
 
 - id: lbmwg2025
   date: 2025-10
