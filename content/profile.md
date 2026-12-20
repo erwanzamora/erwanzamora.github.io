@@ -1,7 +1,9 @@
 ---
 name: Erwan Zamora Medina
-role: PhD candidate · CNAM / ENSAM, Paris
+role: Post-doctoral researcher
 orcid: 0009-0009-2197-609X
+# Usernames, without the leading @.
+gitlab: erwanzamora
 # Family name as written in publications.bib, used to highlight it in author lists.
 bibName: Zamora Medina
 interests:
@@ -16,9 +18,10 @@ selected:
   - zamoramedina2025cfm
 ---
 
-I develop lattice Boltzmann (LBM) kernels on GPU for real-time simulation in aerodynamics.
-My PhD, co-supervised by Simon Marié and Nicolas Alferez, contributes to CNAM’s aerodynamic
-digital twin within the JENII project.
+My research focuses on lattice Boltzmann methods (LBM) on GPU for real-time simulation in
+aerodynamics.
+In my PhD, co-supervised by Simon Marié and Nicolas Alferez, I developed an LBM kernel on
+GPU for CNAM’s aerodynamic digital twin, within the JENII project.
 
 With colleagues, I work on multi-GPU implementations of the LBM in CUDA and OpenACC and on
 their use for real-time 3D aerodynamic simulation. Before my PhD, I studied aerodynamics and

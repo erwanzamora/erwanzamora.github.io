@@ -12,6 +12,9 @@ const profile = defineCollection({
     role: z.string(),
     email: z.string().optional(),
     orcid: z.string().optional(),
+    // Usernames, without the leading @.
+    gitlab: z.string().optional(),
+    github: z.string().optional(),
     bibName: z.string(),
     interests: z.array(z.string()),
     selected: z.array(z.string()),

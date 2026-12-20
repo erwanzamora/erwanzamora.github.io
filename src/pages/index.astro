@@ -17,9 +17,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="intro" aria-labelledby="intro-title">
     <h1 id="intro-title">{p.name}</h1>
     <p class="role">{p.role}</p>
-    <ul class="contact" role="list" aria-label="Contact">
+    <ul class="contact" role="list" aria-label="Links">
       {p.email && <li><a href={`mailto:${p.email}`}>{p.email}</a></li>}
       {p.orcid && <li><a href={`https://orcid.org/${p.orcid}`}>ORCID {p.orcid}</a></li>}
+      {p.gitlab && <li><a href={`https://gitlab.com/${p.gitlab}`}>GitLab {p.gitlab}</a></li>}
+      {p.github && <li><a href={`https://github.com/${p.github}`}>GitHub {p.github}</a></li>}
     </ul>
     <Content />
   </section>
