@@ -1,0 +1,12 @@
+# Astro / Node
+node_modules/
+dist/
+.astro/
+
+# Local tooling
+.claude/
+.DS_Store
+
+# Never commit a CV
+CV*.pdf
+cv*.pdf
