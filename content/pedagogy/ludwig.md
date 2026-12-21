@@ -1,6 +1,6 @@
 ---
 title: Ludwig
-context: Software demonstrator for an aerodynamic digital twin (JENII project), in CUDA/C++. For teaching, exploratory research and first-order design
+context: Software demonstrator for an aerodynamic digital twin (JENII project), in CUDA/C++, developed during my PhD with N. Taibi. For teaching, exploratory research and first-order design
 period: 2022–2026
 order: 1
 question: Can a physics-based solver let students change a 3D flow and see the response within a short delay, so that they relate wake structures to drag and lift?

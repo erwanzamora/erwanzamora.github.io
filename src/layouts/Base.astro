@@ -75,7 +75,7 @@ const shareImage = Astro.site && new URL(href('/share.png'), Astro.site).href;
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© {lastUpdated.getUTCFullYear()} {profile.name} · Last updated {updated}{profile.license && <Fragment> · Content licensed under <a href={profile.license.href}>{profile.license.label}</a></Fragment>}</p>
+      <p>Last updated {updated}{profile.license && <Fragment> · Content licensed under <a href={profile.license.href}>{profile.license.label}</a></Fragment>}</p>
     </div>
   </footer>
 </body>

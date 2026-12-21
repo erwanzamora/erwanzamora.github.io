@@ -1,6 +1,6 @@
 ---
 title: Lattice Boltzmann kernel on GPU for real-time aerodynamics
-context: PhD thesis, DynFluid laboratory (CNAM, ENSAM), Paris. Co-supervised by S. Marié and N. Alferez; defended in September 2026
+context: PhD thesis, DynFluid laboratory (CNAM, ENSAM), Paris. Co-supervised by S. Marié and N. Alferez, with N. Taibi; defended in September 2026
 period: 2022–2026
 order: 1
 question: How can a lattice Boltzmann solver on GPU deliver aerodynamic simulations in real time, as the computing core of an aerodynamic digital twin?
