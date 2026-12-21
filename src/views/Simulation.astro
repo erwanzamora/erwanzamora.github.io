@@ -23,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       downloaded before the button: the solver runs the GPU as long as the page is open. */}
   <div class="ludwig" id="ludwig" data-src={`${base}/simulation/ludwig.js`}
        data-loading={t.loading} data-unsupported={t.unsupported} data-failed={t.failed}>
-    <canvas id="canvas" tabindex="-1"></canvas>
+    <canvas id="canvas" tabindex="-1" aria-label={t.canvasLabel}></canvas>
     <div class="ludwig-start" id="ludwig-start">
       <p class="ludwig-name">LUDWIG</p>
       {/* Disabled until the script below finds WebGL2: without it the button would do nothing. */}
