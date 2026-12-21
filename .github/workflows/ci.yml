@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    # Required by the "Protect main" ruleset: a commit reaches main only once this check passes.
+    name: CI build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
