@@ -12,4 +12,9 @@ result: What it does now, factually.  # Optional: leave out until known.
 links:
   - label: Code
     href: https://example.org/replace-me
+# Optional French text; a field left out stays in English.
+fr:
+  title: Nom de l’outil
+  question: Quel problème résout-il ?
+  method: Comment il fonctionne, en une ou deux phrases.
 ---

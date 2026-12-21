@@ -1,0 +1,9 @@
+---
+import SectionPage from '../../../views/SectionPage.astro';
+import { shownSections } from '../../../lib/sections';
+
+export async function getStaticPaths() {
+  return (await shownSections()).map((s) => ({ params: { section: s.section.slug }, props: s }));
+}
+---
+<SectionPage lang="fr" {...Astro.props} />

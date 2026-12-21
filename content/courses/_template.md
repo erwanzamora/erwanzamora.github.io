@@ -14,4 +14,9 @@ links:
     href: https://example.org/replace-me
 order: 1
 draft: true
+# Optional French text; a field left out stays in English.
+fr:
+  title: Intitulé du cours
+  level: ex. Master 1
+  description: Une ou deux phrases sur le contenu.
 ---

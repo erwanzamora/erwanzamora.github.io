@@ -1,14 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { getEntries } from 'astro:content';
+import { type Lang, UI, url, localise } from '../lib/i18n';
 
 interface Props {
   entry: CollectionEntry<'research' | 'pedagogy' | 'sideProjects'>;
+  lang: Lang;
 }
 
-const { entry } = Astro.props;
-const { data } = entry;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { entry, lang } = Astro.props;
+const data = localise(entry.data, lang);
+const t = UI[lang];
 
 // Unknown BibTeX keys fail the build instead of producing dead links.
 const related = await getEntries(data.publications.map((id) => ({ collection: 'publications' as const, id })));
@@ -23,16 +25,16 @@ const field = (text: string) => (text.startsWith('TODO') ? 'todo' : undefined);
   <h2 id={`${entry.id}-title`}>{data.title}</h2>
   <p class="meta">{data.context} · {data.period}</p>
   <dl class="qmr">
-    <dt>Question</dt>
+    <dt>{t.question}</dt>
     <dd class={field(data.question)}>{data.question}</dd>
-    <dt>Method</dt>
+    <dt>{t.method}</dt>
     <dd class={field(data.method)}>{data.method}</dd>
-    {data.result && <Fragment><dt>Result</dt><dd class={field(data.result)}>{data.result}</dd></Fragment>}
+    {data.result && <Fragment><dt>{t.result}</dt><dd class={field(data.result)}>{data.result}</dd></Fragment>}
   </dl>
   {related.length > 0 && (
-    <p class="related">Publications:{' '}
+    <p class="related">{t.relatedPubs}{' '}
       {related.map((pub, i) => (
-        <Fragment>{i > 0 && ' · '}<a href={`${base}/publications/#${pub!.id}`}>{pub!.data.title}</a></Fragment>
+        <Fragment>{i > 0 && ' · '}<a href={url(lang, `/publications/#${pub!.id}`)}>{pub!.data.title}</a></Fragment>
       ))}
     </p>
   )}

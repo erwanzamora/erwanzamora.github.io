@@ -6,7 +6,7 @@ import { gzipSync } from 'node:zlib';
 
 const DIST = process.env.DIST ?? 'dist';
 const BASE = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
-const JS_ALLOWED = /^simulation\//;
+const JS_ALLOWED = /^(fr\/)?simulation\//;
 
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((d) =>

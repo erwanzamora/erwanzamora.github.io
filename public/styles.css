@@ -1,5 +1,5 @@
 /*
- * Same design as mockups/home, written for old engines.
+ * Written for old engines.
  * The base rules use CSS that Firefox 4 / Chromium 15 understand: literal colours,
  * block and inline layout, one column. Later features (flexbox, grid, clamp,
  * prefers-color-scheme, text-decoration-thickness) only refine that layout;
@@ -187,6 +187,48 @@ section { margin-top: 2.75rem; }
 }
 .site-footer p { margin: 0; padding: 1.5rem 0; }
 
+/* Language link, last in the menu, set apart. */
+.nav-list .lang { padding-left: 1.25rem; border-left: 1px solid #e2e2de; }
+
+/* Section under construction (Side Projects). */
+.building { margin-top: 2rem; text-align: center; }
+.building p { margin: 0.25rem 0; color: #555a62; }
+.building .building-title { color: #1b1d21; font-size: 1.25rem; font-weight: 600; }
+.worker { display: block; width: 6rem; height: 6rem; margin: 0 auto 1rem; }
+.worker .ground, .worker .shovel-handle, .worker .limb { fill: none; stroke: #555a62; stroke-width: 4; stroke-linecap: round; }
+.worker .shovel-blade { fill: #8a8f97; }
+.worker .skin { fill: #d9b38c; }
+.worker .hat { fill: #e0a800; }
+.worker .vest { fill: #e8730c; }
+.worker .stripe { fill: #fcfcfb; }
+
+/* 2D simulation page (JavaScript allowed here only). */
+.sim-note { padding: 0.75rem 1rem; border: 1px solid #e2e2de; }
+.sim-view { margin: 1.5rem 0 1rem; }
+.sim-view canvas { display: block; width: 100%; height: auto; background: #eef1f5; }
+#sim-legend { margin-top: 0.5rem; height: 0.75rem; }
+.sim-legend-labels { overflow: hidden; color: #555a62; font-size: 0.875rem; }
+#sim-legend-max { float: right; }
+.sim-status { margin: 0.25rem 0 0; color: #555a62; font-size: 0.875rem; }
+.sim fieldset { margin: 0 0 1rem; padding: 0.75rem 1rem 0.25rem; border: 1px solid #e2e2de; }
+.sim legend { padding: 0 0.35rem; font-weight: 600; }
+.sim button { margin: 0 0.5rem 0.5rem 0; padding: 0.4rem 0.9rem; font: inherit; }
+.sim-param { margin: 0 0 0.6rem; }
+.sim-param label { display: block; font-size: 0.95rem; }
+.sim-param input[type="range"] { width: 70%; vertical-align: middle; }
+.sim-param output { display: inline-block; min-width: 3.5rem; margin-left: 0.5rem; font-variant-numeric: tabular-nums; }
+.sim-param select, .sim-param input[type="number"] { font: inherit; }
+.sim-check label { display: inline; margin-left: 0.35rem; }
+.sim-forces canvas { display: block; width: 100%; height: auto; color: #1b1d21; }
+.sim-forces table { width: 100%; margin-top: 0.75rem; border-collapse: collapse; font-size: 0.95rem; }
+.sim-forces th, .sim-forces td { padding: 0.3rem 0.5rem; border-bottom: 1px solid #e2e2de; text-align: left; }
+@supports (display: grid) {
+  @media (min-width: 40em) {
+    .sim-panels { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 1rem; }
+    .sim-panels fieldset:last-child { grid-column: 1 / -1; }
+  }
+}
+
 /* Dark theme, for engines that know the preference. */
 @media (prefers-color-scheme: dark) {
   body, .skip-link { background: #131518; color: #e6e7e9; }
@@ -198,6 +240,12 @@ section { margin-top: 2.75rem; }
   .site-header, .section-title, .project, .site-footer { border-color: #2b2f35; }
   .tags li { background: #1e2227; }
   .todo { background: #4d3f0a; color: #fff6d6; }
+  .nav-list .lang, .sim-note, .sim fieldset, .sim-forces th, .sim-forces td { border-color: #2b2f35; }
+  .building p, .sim-legend-labels, .sim-status { color: #a4a9b1; }
+  .building .building-title, .sim-forces canvas { color: #e6e7e9; }
+  .worker .ground, .worker .shovel-handle, .worker .limb { stroke: #a4a9b1; }
+  .worker .stripe { fill: #131518; }
+  .sim-view canvas { background: #1e2227; }
 }
 
 /* Optional portrait on the home page (profile.md, photo). */

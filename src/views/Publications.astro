@@ -1,0 +1,56 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Publication from '../components/Publication.astro';
+import { GROUPS } from '../lib/bibliography';
+import { type Lang, UI, localise } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const me = (await getEntry('profile', 'profile'))!.data.bibName;
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+const groups = [
+  ...GROUPS.map((g) => ({ type: g.type, items: pubs.filter((p) => p.data.type === g.type) })),
+  { type: 'other', items: pubs.filter((p) => !GROUPS.some((g) => g.type === p.data.type)) },
+].filter((g) => g.items.length > 0);
+
+const talks = (await getCollection('talks')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const month = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={t.publications} description={t.pubsDescription}>
+  <h1>{t.publications}</h1>
+  <p class="lead">{t.pubsLead} <a href={`${base}/publications.bib`}>{t.bibFile}</a>.</p>
+
+  {groups.map((g) => (
+    <section aria-labelledby={`${g.type}-title`}>
+      <h2 class="section-title" id={`${g.type}-title`}>{t.groups[g.type as keyof typeof t.groups]}</h2>
+      <ol class="pubs" role="list">
+        {g.items.map((pub) => <Publication id={pub.id} data={pub.data} me={me} pageLang={lang} />)}
+      </ol>
+    </section>
+  ))}
+
+  {talks.length > 0 && (
+    <section aria-labelledby="talks-title">
+      <h2 class="section-title" id="talks-title">{t.talks}</h2>
+      <ol class="pubs" role="list">
+        {talks.map((talk) => {
+          const d = localise(talk.data, lang);
+          return (
+            <li id={talk.id}>
+              <p class="pub-title" lang={lang === 'fr' ? 'en' : undefined}>{d.title}</p>
+              <p class="pub-authors">{d.authors}</p>
+              <p class="pub-venue">{d.event}, {d.place}, <time datetime={d.date}>{month(d.date)}</time>{d.slides && <Fragment> · <a href={d.slides}>{t.slides}</a></Fragment>}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )}
+</Base>

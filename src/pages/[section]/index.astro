@@ -1,37 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Project from '../../components/Project.astro';
-import { SECTIONS, sectionContent } from '../../lib/sections';
+import SectionPage from '../../views/SectionPage.astro';
+import { shownSections } from '../../lib/sections';
 
 export async function getStaticPaths() {
-  const paths = [];
-  for (const section of SECTIONS) {
-    const { entries, courses } = await sectionContent(section);
-    if (entries.length + courses.length > 0) paths.push({ params: { section: section.slug }, props: { section, entries, courses } });
-  }
-  return paths;
+  return (await shownSections()).map((s) => ({ params: { section: s.section.slug }, props: s }));
 }
-
-const { section, entries, courses } = Astro.props;
 ---
-<Base title={section.title} description={section.description}>
-  <h1>{section.title}</h1>
-  {entries.map((entry) => <Project entry={entry} />)}
-  {courses.length > 0 && (
-    <section aria-labelledby="courses-title">
-      <h2 class="section-title" id="courses-title">Courses</h2>
-      <ol class="pubs" role="list">
-        {courses.map((c) => (
-          <li id={c.id}>
-            <p class="pub-title">{c.data.title}</p>
-            <p class="pub-venue">{[c.data.institution, c.data.level, c.data.year, c.data.hours, c.data.role].filter(Boolean).join(' · ')}</p>
-            {c.data.description && <p>{c.data.description}</p>}
-            {c.data.links.length > 0 && (
-              <p class="related">{c.data.links.map((link, i) => <Fragment>{i > 0 && ' · '}<a href={link.href}>{link.label}</a></Fragment>)}</p>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
-  )}
-</Base>
+<SectionPage lang="en" {...Astro.props} />

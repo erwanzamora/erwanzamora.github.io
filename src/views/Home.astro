@@ -1,0 +1,56 @@
+---
+import { getCollection, getEntry, getEntries, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Publication from '../components/Publication.astro';
+import { type Lang, UI, url, localise } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const profile = (await getEntry('profile', 'profile'))!;
+const bio = lang === 'fr' ? (await getCollection('profileFr'))[0] : profile;
+if (!bio) throw new Error('content/profile.fr.md is missing');
+const { Content } = await render(bio);
+const p = localise(profile.data, lang);
+
+const selected = await getEntries(p.selected.map((id) => ({ collection: 'publications' as const, id })));
+selected.forEach((pub, i) => {
+  if (!pub) throw new Error(`profile.md: unknown publication key "${p.selected[i]}"`);
+});
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} description={`${p.name}: ${p.role}. ${p.interests.join(', ')}.`}>
+  <section class="intro" aria-labelledby="intro-title">
+    {p.photo && <img class="photo" src={`${base}/${p.photo.src.replace(/^\//, '')}`} alt={p.photo.alt} width={p.photo.width} height={p.photo.height}>}
+    <h1 id="intro-title">{p.name}</h1>
+    <p class="role">{p.role}</p>
+    <ul class="contact" role="list" aria-label={t.links}>
+      {p.email && <li>{t.email} {p.email}</li>}
+      {p.orcid && <li><a href={`https://orcid.org/${p.orcid}`}>ORCID {p.orcid}</a></li>}
+      {p.gitlab && <li><a href={`https://gitlab.com/${p.gitlab}`}>GitLab {p.gitlab}</a></li>}
+      {p.github && <li><a href={`https://github.com/${p.github}`}>GitHub {p.github}</a></li>}
+      {p.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+    <Content />
+  </section>
+
+  <section aria-labelledby="interests-title">
+    <h2 class="section-title" id="interests-title">{t.interests}</h2>
+    <ul class="tags" role="list">
+      {p.interests.map((interest) => <li>{interest}</li>)}
+    </ul>
+  </section>
+
+  {selected.length > 0 && (
+    <section aria-labelledby="pubs-title">
+      <h2 class="section-title" id="pubs-title">{t.selected}</h2>
+      <ol class="pubs" role="list">
+        {selected.map((pub) => <Publication id={pub!.id} prefix="selected-" data={pub!.data} me={p.bibName} pageLang={lang} />)}
+      </ol>
+      <p class="more"><a href={url(lang, '/publications/')}>{t.allPubs} <span aria-hidden="true">→</span></a></p>
+    </section>
+  )}
+</Base>

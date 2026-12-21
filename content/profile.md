@@ -1,6 +1,8 @@
 ---
 name: Erwan Zamora Medina
 role: Post-doctoral researcher, Institut Jean le Rond d’Alembert (Sorbonne Université, CNRS)
+# Shown as plain text, not as a link, to keep address-harvesting robots away.
+email: erwan.zamora-medina at dalembert dot upmc dot fr
 orcid: 0009-0009-2197-609X
 # Usernames, without the leading @.
 gitlab: erwanzamora
@@ -18,6 +20,16 @@ interests:
 selected:
   - junqueira2026openacc
   - zamoramedina2025cfm
+# French version of the fields above; the French text of the page is in profile.fr.md.
+fr:
+  role: Chercheur post-doctorant, Institut Jean le Rond d’Alembert (Sorbonne Université, CNRS)
+  interests:
+    - Méthodes de Boltzmann sur réseau
+    - Calcul sur GPU et multi-GPU
+    - Simulation temps réel et jumeaux numériques
+    - Aérodynamique instationnaire
+    - Visualisation interactive
+    - Dynamique tourbillonnaire et écoulements diphasiques
 ---
 
 Since November 2026, I am a post-doctoral researcher at Institut Jean le Rond d’Alembert

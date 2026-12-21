@@ -43,9 +43,10 @@ export async function rawEntries() {
 export const sameName = (a: string, b: string) =>
   a.toLowerCase().replace(/[^a-zÀ-ɏ]/g, '') === b.toLowerCase().replace(/[^a-zÀ-ɏ]/g, '');
 
+// Order of the groups on the Publications page; their titles are in i18n.ts.
 export const GROUPS = [
-  { type: 'article-journal', title: 'Journal articles' },
-  { type: 'paper-conference', title: 'Conference proceedings' },
-  { type: 'thesis', title: 'Thesis' },
-  { type: 'manuscript', title: 'In preparation' },
+  { type: 'article-journal' },
+  { type: 'paper-conference' },
+  { type: 'thesis' },
+  { type: 'manuscript' },
 ] as const;

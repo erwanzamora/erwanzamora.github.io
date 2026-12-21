@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { url } from '../lib/i18n';
 ---
-<Base title="Page not found" description="Page not found." indexed={false}>
+<Base lang="en" title="Page not found" description="Page not found." indexed={false} translated={false}>
   <h1>Page not found</h1>
-  <p>This page does not exist. Go back to the <a href={`${base}/`}>home page</a>.</p>
+  <p>This page does not exist. Go back to the <a href={url('en', '/')}>home page</a>.</p>
+  <p lang="fr">Cette page n’existe pas. Retour à l’<a href={url('fr', '/')}>accueil</a>.</p>
 </Base>

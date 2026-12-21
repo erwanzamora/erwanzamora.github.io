@@ -1,11 +1,13 @@
 # Talks, newest first on the page whatever the order here. date: YYYY-MM
 # Optional: slides: https://... (public address of the slides)
+# Optional: fr: { event: ..., place: ... } for the French page.
 - id: parcfd2025-cuda-openacc
   date: 2025-11
   title: An effective comparison of CUDA vs. OpenACC implementation of a Lattice Boltzmann kernel on multi-GPU for large scale simulations
   authors: N. Taibi, E. Zamora-Medina, C. Junqueira-Junior, S. Marié
   event: ParCFD 2025, International Conference on Parallel Computational Fluid Dynamics
   place: Mérida, Mexico
+  fr: { place: Mérida, Mexique }
 
 - id: parcfd2025-realtime
   date: 2025-11
@@ -13,6 +15,7 @@
   authors: E. Zamora-Medina, N. Alferez, S. Marié
   event: ParCFD 2025, International Conference on Parallel Computational Fluid Dynamics
   place: Mérida, Mexico
+  fr: { place: Mérida, Mexique }
 
 - id: lbmwg2025
   date: 2025-10
@@ -26,4 +29,5 @@
   title: A Lattice Boltzmann kernel on GPU for real-time 3D aerodynamical digital twin
   authors: E. Zamora-Medina, N. Alferez, S. Marié
   event: Congrès Français de Mécanique (oral presentation)
+  fr: { event: Congrès Français de Mécanique (communication orale) }
   place: Metz, France

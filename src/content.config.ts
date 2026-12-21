@@ -10,7 +10,8 @@ const profile = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
-    email: z.string().optional(),
+    // Shown as plain text, never as a link, so write it for humans: "name at domain dot fr".
+    email: z.string().refine((v) => !v.includes('@'), 'write the address as "name at domain dot fr"').optional(),
     orcid: z.string().optional(),
     // Usernames, without the leading @.
     gitlab: z.string().optional(),
@@ -19,13 +20,15 @@ const profile = defineCollection({
     links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
     // Optional portrait in public/; width and height in pixels of the file.
     photo: z.object({ src: z.string(), alt: z.string(), width: z.number().int(), height: z.number().int() }).optional(),
-    // Optional licence for the site's text, shown in the footer.
-    license: z.object({ label: z.string(), href: z.string().url() }).optional(),
     bibName: z.string(),
     interests: z.array(z.string()),
     selected: z.array(z.string()),
+    fr: z.object({ role: z.string(), interests: z.array(z.string()) }).partial().optional(),
   }),
 });
+
+// French text of the home page (the body of profile.fr.md).
+const profileFr = defineCollection({ loader: glob({ pattern: 'profile.fr.md', base: './content' }), schema: z.object({}) });
 
 const project = z.object({
   title: z.string(),
@@ -40,6 +43,11 @@ const project = z.object({
   order: z.number().default(100),
   // A draft stays out of the site; a section with only drafts has no page.
   draft: z.boolean().default(false),
+  // French text; a field left out falls back to the English one.
+  fr: z.object({
+    title: z.string(), context: z.string(), period: z.string(),
+    question: z.string(), method: z.string(), result: z.string(),
+  }).partial().optional(),
 });
 
 // Templates (_template.md) are loaded as drafts: the schema keeps them valid and they never show.
@@ -60,6 +68,7 @@ const courses = defineCollection({
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     order: z.number().default(100),
     draft: z.boolean().default(false),
+    fr: z.object({ title: z.string(), level: z.string(), hours: z.string(), role: z.string(), description: z.string() }).partial().optional(),
   }),
 });
 
@@ -91,7 +100,8 @@ const talks = defineCollection({
     event: z.string(),
     place: z.string(),
     slides: z.string().url().optional(),
+    fr: z.object({ event: z.string(), place: z.string() }).partial().optional(),
   }),
 });
 
-export const collections = { profile, research, pedagogy, courses, sideProjects, publications, talks };
+export const collections = { profile, profileFr, research, pedagogy, courses, sideProjects, publications, talks };
