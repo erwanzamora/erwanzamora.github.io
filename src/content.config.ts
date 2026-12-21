@@ -41,12 +41,21 @@ const project = z.object({
   publications: z.array(z.string()).default([]),
   links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
   order: z.number().default(100),
+  // Optional picture or short video, files in public/ (video: MP4 first, then WebM for old Firefox).
+  media: z.object({
+    poster: z.string(),
+    video: z.array(z.object({ src: z.string(), type: z.string() })).default([]),
+    width: z.number().int(),
+    height: z.number().int(),
+  }).optional(),
+  // Text under the picture or video; say what it shows.
+  caption: z.string().optional(),
   // A draft stays out of the site; a section with only drafts has no page.
   draft: z.boolean().default(false),
   // French text; a field left out falls back to the English one.
   fr: z.object({
     title: z.string(), context: z.string(), period: z.string(),
-    question: z.string(), method: z.string(), result: z.string(),
+    question: z.string(), method: z.string(), result: z.string(), caption: z.string(),
   }).partial().optional(),
 });
 

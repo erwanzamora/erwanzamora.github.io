@@ -13,6 +13,8 @@ interface Props {
 const { entry, lang } = Astro.props;
 const data = localise(entry.data, lang);
 const t = UI[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const file = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 
 // Unknown BibTeX keys fail the build instead of producing dead links.
 const related = await getEntries(data.publications.map((id) => ({ collection: 'publications' as const, id })));
@@ -33,6 +35,20 @@ const field = (text: string) => (text.startsWith('TODO') ? 'todo' : undefined);
     <dd class={field(data.method)}>{data.method}</dd>
     {data.result && <Fragment><dt>{t.result}</dt><dd class={field(data.result)}>{data.result}</dd></Fragment>}
   </dl>
+  {data.media && (
+    <figure class="project-media">
+      {data.media.video.length > 0 ? (
+        /* preload="none": nothing is downloaded until the visitor presses play. */
+        <video controls preload="none" poster={file(data.media.poster)} width={data.media.width} height={data.media.height}>
+          {data.media.video.map((v) => <source src={file(v.src)} type={v.type}>)}
+          <img src={file(data.media.poster)} alt="" width={data.media.width} height={data.media.height}>
+        </video>
+      ) : (
+        <img src={file(data.media.poster)} alt="" width={data.media.width} height={data.media.height}>
+      )}
+      {data.caption && <figcaption>{data.caption}</figcaption>}
+    </figure>
+  )}
   {related.length > 0 && (
     <p class="related">{t.relatedPubs}{' '}
       {related.map((pub, i) => (

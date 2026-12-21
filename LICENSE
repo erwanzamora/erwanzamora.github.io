@@ -7,7 +7,7 @@ This repository contains two kinds of material, under different terms.
    reuse it for your own site; replace all of the content listed in 2.
 
 2. Content: everything in content/ (texts, profile, projects, publication list, talks),
-   public/share.png, public/favicon.ico, and the text and images of the published site.
+   public/media/, public/share.png, public/favicon.ico, and the text and images of the published site.
    All rights reserved. No reproduction, adaptation or reuse without prior written
    permission from the author. Text and data mining, including the collection of this
    content to train artificial intelligence systems, is expressly reserved (Article 4

@@ -176,6 +176,11 @@ section { margin-top: 2.75rem; }
   }
 }
 
+/* Picture or short video of a project. */
+.project-media { margin: 1.25rem 0 0.5rem; }
+.project-media video, .project-media img { display: block; width: 100%; height: auto; background: #131518; }
+.project-media figcaption { margin-top: 0.5rem; color: #555a62; font-size: 0.9rem; }
+
 /* Text still to be written; check-release blocks deployment while it exists. */
 .todo { padding: 0 0.25rem; background: #fff1b8; color: #1b1d21; }
 
@@ -257,7 +262,7 @@ section { margin-top: 2.75rem; }
   .tags li { background: #1e2227; }
   .todo { background: #4d3f0a; color: #fff6d6; }
   .nav-list .lang, .sim-note, .sim fieldset, .sim-forces th, .sim-forces td { border-color: #2b2f35; }
-  .building p, .sim-legend-labels, .sim-status { color: #a4a9b1; }
+  .building p, .sim-legend-labels, .sim-status, .project-media figcaption { color: #a4a9b1; }
   .building .building-title, .sim-forces canvas { color: #e6e7e9; }
   .worker .ground, .worker .shovel-handle, .worker .limb { stroke: #a4a9b1; }
   .worker .stripe { fill: #131518; }
