@@ -1,6 +1,6 @@
 ---
 name: Erwan Zamora Medina
-role: Post-doctoral researcher
+role: Post-doctoral researcher, Institut Jean le Rond d’Alembert (Sorbonne Université, CNRS)
 orcid: 0009-0009-2197-609X
 # Usernames, without the leading @.
 gitlab: erwanzamora
@@ -13,18 +13,23 @@ interests:
   - Real-time simulation and digital twins
   - Unsteady aerodynamics
   - Interactive visualisation
+  - Vortex dynamics and two-phase flows
 # BibTeX keys shown on the home page.
 selected:
   - junqueira2026openacc
   - zamoramedina2025cfm
 ---
 
-My research focuses on lattice Boltzmann methods (LBM) on GPU for real-time simulation in
-aerodynamics.
-In my PhD, co-supervised by Simon Marié and Nicolas Alferez, I developed an LBM kernel on
-GPU for CNAM’s aerodynamic digital twin, within the JENII project.
+Since November 2026, I am a post-doctoral researcher at Institut Jean le Rond d’Alembert
+(Sorbonne Université, CNRS), working with Ivan Delbende. I simulate air bubbles trapped in the
+core of wing-tip vortices, a two-phase flow problem, with Basilisk.
 
-With colleagues, I work on multi-GPU implementations of the LBM in CUDA and OpenACC and on
-their use for real-time 3D aerodynamic simulation. Before my PhD, I studied aerodynamics and
-aeroacoustics at Sorbonne University and did research internships at CNES, on launcher cavity
-depressurisation, and at LISN, on real-time surface profilometry.
+My PhD, at the DynFluid laboratory (CNAM, ENSAM), was on lattice Boltzmann methods (LBM) on GPU
+for real-time simulation in aerodynamics. Co-supervised by Simon Marié and Nicolas Alferez, I
+developed an LBM kernel on GPU for CNAM’s aerodynamic digital twin, within the JENII project,
+and defended in September 2026.
+
+With colleagues, I also work on multi-GPU implementations of the LBM in CUDA and OpenACC.
+Before my PhD, I studied physics, then aerodynamics and aeroacoustics, at Sorbonne Université,
+and did research internships at CNES, on launcher cavity depressurisation, and at LISN, on
+real-time surface profilometry.
