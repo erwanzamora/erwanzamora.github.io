@@ -3,13 +3,18 @@ import type { Author } from '../lib/bibliography';
 import { sameName } from '../lib/bibliography';
 
 interface Props {
+  /** BibTeX key. */
   id: string;
+  /** Prefix for the HTML id, when the same entry appears twice on a site. */
+  prefix?: string;
   data: {
     type: string;
     title: string;
     authors: Author[];
     year: number;
     venue?: string;
+    publisher?: string;
+    language?: string;
     volume?: string;
     issue?: string;
     pages?: string;
@@ -20,13 +25,16 @@ interface Props {
   me: string;
 }
 
-const { id, data, me } = Astro.props;
+const { id, prefix = '', data, me } = Astro.props;
 const volume = data.volume ? `${data.volume}${data.issue ? `(${data.issue})` : ''}` : undefined;
 const details = [volume, data.pages].filter(Boolean).join(', ');
 const unpublished = data.type === 'manuscript';
+const thesis = data.type === 'thesis';
+const lang = data.language?.toLowerCase().startsWith('fr') ? 'fr' : undefined;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<li id={id}>
-  <p class="pub-title">{data.title}</p>
+<li id={prefix + id}>
+  <p class="pub-title" lang={lang}>{data.title}</p>
   <p class="pub-authors">
     {data.authors.map((a, i) => (
       <Fragment>
@@ -40,11 +48,14 @@ const unpublished = data.type === 'manuscript';
   <p class="pub-venue">
     {unpublished
       ? <Fragment>{data.note ?? 'Unpublished'}</Fragment>
+      : thesis
+      ? <Fragment>PhD thesis{data.publisher && <Fragment>, <span lang={lang}>{data.publisher}</span></Fragment>}, {data.year}</Fragment>
       : <Fragment>
           {data.venue && <cite>{data.venue}</cite>}{details && ` ${details}`}{data.venue && ', '}{data.year}
         </Fragment>}
     {/* The full address is the link text: readable by every screen reader, old or new (Crossref display guideline). */}
     {data.doi && <Fragment> · <a class="doi" href={`https://doi.org/${data.doi}`}>https://doi.org/{data.doi}</a></Fragment>}
-    {data.url && !data.doi && <Fragment> · <a class="doi" href={data.url}>{data.url}</a></Fragment>}
+    {data.url && <Fragment> · <a class="doi" href={data.url}>{data.url}</a></Fragment>}
+    {' · '}<a href={`${base}/publications/${id}.bib`}>BibTeX</a>
   </p>
 </li>

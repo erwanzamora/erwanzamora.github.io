@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { SECTIONS, publishedEntries } from '../lib/sections';
+import { SECTIONS, sectionContent } from '../lib/sections';
 
 interface Props {
   title?: string;
@@ -22,7 +22,8 @@ const nav = [
 ];
 const empty = new Set<string>();
 for (const section of SECTIONS) {
-  if ((await publishedEntries(section.collection)).length === 0) empty.add(`/${section.slug}/`);
+  const { entries, courses } = await sectionContent(section);
+  if (entries.length + courses.length === 0) empty.add(`/${section.slug}/`);
 }
 const menu = nav.filter((item) => !empty.has(item.path));
 const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });

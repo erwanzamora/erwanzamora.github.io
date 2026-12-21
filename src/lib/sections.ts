@@ -10,5 +10,11 @@ export const SECTIONS = [
 export type Section = (typeof SECTIONS)[number];
 
 // Entries marked `draft: true` stay out of the build.
-export const publishedEntries = async (collection: Section['collection']) =>
+export const publishedEntries = async (collection: Section['collection'] | 'courses') =>
   (await getCollection(collection, (entry) => !entry.data.draft)).sort((a, b) => a.data.order - b.data.order);
+
+/** Projects of a section, plus the courses on the Pedagogy page. */
+export const sectionContent = async (section: Section) => ({
+  entries: await publishedEntries(section.collection),
+  courses: section.slug === 'pedagogy' ? await publishedEntries('courses') : [],
+});

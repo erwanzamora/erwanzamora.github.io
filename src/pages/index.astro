@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <section aria-labelledby="pubs-title">
       <h2 class="section-title" id="pubs-title">Selected publications</h2>
       <ol class="pubs" role="list">
-        {selected.map((pub) => <Publication id={`selected-${pub!.id}`} data={pub!.data} me={p.bibName} />)}
+        {selected.map((pub) => <Publication id={pub!.id} prefix="selected-" data={pub!.data} me={p.bibName} />)}
       </ol>
       <p class="more"><a href={`${base}/publications/`}>All publications and talks <span aria-hidden="true">→</span></a></p>
     </section>

@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li id={t.id}>
             <p class="pub-title">{t.data.title}</p>
             <p class="pub-authors">{t.data.authors}</p>
-            <p class="pub-venue">{t.data.event}, {t.data.place}, <time datetime={t.data.date}>{month(t.data.date)}</time></p>
+            <p class="pub-venue">{t.data.event}, {t.data.place}, <time datetime={t.data.date}>{month(t.data.date)}</time>{t.data.slides && <Fragment> · <a href={t.data.slides}>Slides</a></Fragment>}</p>
           </li>
         ))}
       </ol>

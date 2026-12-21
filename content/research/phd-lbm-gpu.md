@@ -7,6 +7,7 @@ question: How can a lattice Boltzmann solver on GPU deliver aerodynamic simulati
 method: LBM kernel for one and several GPUs, with CUDA and OpenACC implementations; co-development of CNAM’s aerodynamic digital twin for the JENII project; computations within IDRIS–GENCI projects.
 # result: not written yet. The Result row appears once this line is filled in and uncommented.
 publications:
+  - zamoramedina2026thesis
   - junqueira2026openacc
   - zamoramedina2025cfm
   - taibi2027singlebuffer

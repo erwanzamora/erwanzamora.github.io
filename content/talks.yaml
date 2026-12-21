@@ -1,4 +1,5 @@
 # Talks, newest first on the page whatever the order here. date: YYYY-MM
+# Optional: slides: https://... (public address of the slides)
 - id: parcfd2025-cuda-openacc
   date: 2025-11
   title: An effective comparison of CUDA vs. OpenACC implementation of a Lattice Boltzmann kernel on multi-GPU for large scale simulations

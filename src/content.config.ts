@@ -41,6 +41,22 @@ const research = defineCollection({ loader: glob({ pattern: '[!_]*.md', base: '.
 const pedagogy = defineCollection({ loader: glob({ pattern: '[!_]*.md', base: './content/pedagogy' }), schema: project });
 const sideProjects = defineCollection({ loader: glob({ pattern: '[!_]*.md', base: './content/side-projects' }), schema: project });
 
+const courses = defineCollection({
+  loader: glob({ pattern: '[!_]*.md', base: './content/courses' }),
+  schema: z.object({
+    title: z.string(),
+    institution: z.string(),
+    level: z.string(),
+    year: z.coerce.string(),
+    hours: z.string().optional(),
+    role: z.string().optional(),
+    description: z.string().optional(),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const publications = defineCollection({
   loader: loadBibliography,
   schema: z.object({
@@ -49,6 +65,8 @@ const publications = defineCollection({
     authors: z.array(z.object({ given: z.string(), family: z.string().min(1) })).min(1),
     year: z.number().int(),
     venue: z.string().optional(),
+    publisher: z.string().optional(),
+    language: z.string().optional(),
     volume: z.string().optional(),
     issue: z.string().optional(),
     pages: z.string().optional(),
@@ -66,7 +84,8 @@ const talks = defineCollection({
     authors: z.string(),
     event: z.string(),
     place: z.string(),
+    slides: z.string().url().optional(),
   }),
 });
 
-export const collections = { profile, research, pedagogy, sideProjects, publications, talks };
+export const collections = { profile, research, pedagogy, courses, sideProjects, publications, talks };

@@ -1,5 +1,6 @@
 % Source of the Publications page. Add an entry here and rebuild; no page code changes.
-% Entry types used: article, inproceedings, unpublished (listed under "In preparation").
+% Entry types used: article, inproceedings, phdthesis, unpublished (listed under "In preparation").
+% Optional per entry: doi, url (HAL, arXiv, author version), langid = {french} for a French title.
 % Do not write the at-sign in comments: the parser reads it as the start of an entry.
 
 @article{junqueira2026openacc,
@@ -17,12 +18,22 @@
   author    = {Zamora-Medina, E. and Mari{\'e}, S. and Alferez, N.},
   title     = {A {Lattice Boltzmann} kernel on {GPU} for real-time {3D} aerodynamical digital twin},
   booktitle = {Actes du 26{\`e}me Congr{\`e}s Fran{\c{c}}ais de M{\'e}canique},
-  year      = {2025}
+  year      = {2025},
+  url       = {https://hal.science/hal-05312872}
+}
+
+@phdthesis{zamoramedina2026thesis,
+  author = {Zamora Medina, E.},
+  title  = {D{\'e}veloppement d'un noyau de calcul {LBM} sur architecture {GPU} pour la simulation temps-r{\'e}el en a{\'e}rodynamique {\`a} but p{\'e}dagogique},
+  school = {Conservatoire national des arts et m{\'e}tiers},
+  year   = {2026},
+  month  = sep,
+  langid = {french}
 }
 
 @unpublished{zamoramedina2026pedagogical,
-  author = {Zamora Medina, E. and Taibi, N. and Alferez, N. and Mari{\'e}, S.},
-  title  = {Towards a pedagogical digital twin for aerodynamics using an {LBM} kernel on {GPU}},
+  author = {Zamora Medina, E. and Taibi, N. and Mari{\'e}, S. and Alferez, N.},
+  title  = {An optimized {LBM} software towards an aerodynamical digital twin for real-time interactive simulation},
   note   = {In preparation},
   year   = {2026}
 }
