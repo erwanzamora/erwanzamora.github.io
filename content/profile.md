@@ -25,9 +25,9 @@ Since November 2026, I am a post-doctoral researcher at Institut Jean le Rond d�
 core of wing-tip vortices, a two-phase flow problem, with Basilisk.
 
 My PhD, at the DynFluid laboratory (CNAM, ENSAM), was on lattice Boltzmann methods (LBM) on GPU
-for real-time simulation in aerodynamics. Co-supervised by Simon Marié and Nicolas Alferez, and building on
-Noureddine Taibi’s initial work, I developed an LBM kernel on GPU for CNAM’s aerodynamic digital twin, within the JENII project,
-and defended in September 2026.
+for real-time simulation in aerodynamics, co-supervised by Simon Marié and Nicolas Alferez.
+Building on Noureddine Taibi’s initial work, we developed an LBM kernel on GPU for CNAM’s
+aerodynamic digital twin, within the JENII project. I defended my thesis in September 2026.
 
 With colleagues, I also work on multi-GPU implementations of the LBM in CUDA and OpenACC.
 Before my PhD, I studied physics, then aerodynamics and aeroacoustics, at Sorbonne Université,
