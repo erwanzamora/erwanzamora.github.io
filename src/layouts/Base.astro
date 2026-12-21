@@ -1,8 +1,9 @@
 ---
 import { getEntry } from 'astro:content';
 import { visibleSections } from '../lib/sections';
-import { lastUpdated } from '../lib/site';
+import { lastUpdated, styleVersion } from '../lib/site';
 import { type Lang, LANGS, UI, url, pagePath, monthYear } from '../lib/i18n';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -61,7 +62,7 @@ const robots = indexed ? 'noai, noimageai' : 'noindex, noai, noimageai';
   <meta property="og:image:alt" content={`${profile.name}: ${t.shareAlt}`}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href={`${base}/favicon.ico`}>
-  <link rel="stylesheet" href={`${base}/styles.css`}>
+  <link rel="stylesheet" href={`${base}/styles.css?v=${styleVersion}`}>
   <slot name="head" />
 </head>
 <body>
@@ -76,7 +77,7 @@ const robots = indexed ? 'noai, noimageai' : 'noindex, noai, noimageai';
             <li><a href={url(lang, item.path)} aria-current={path === item.path ? 'page' : undefined}>{item.label}</a></li>
           ))}
           {translated && (
-            <li class="lang"><a href={url(other, path)} hreflang={other} lang={other}>{t.otherLang}</a></li>
+            <li class="lang"><a href={url(other, path)} hreflang={other} lang={other}><Icon name={other === 'fr' ? 'flag-fr' : 'flag-gb'} />{t.otherLang}</a></li>
           )}
         </ul>
       </nav>

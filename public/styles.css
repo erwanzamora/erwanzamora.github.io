@@ -187,6 +187,22 @@ section { margin-top: 2.75rem; }
 }
 .site-footer p { margin: 0; padding: 1.5rem 0; }
 
+/* Small icons before links; the flags keep their colours. */
+.icon { display: inline-block; width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.125em; }
+.icon.flag { width: 1.35em; height: 0.9em; vertical-align: -0.05em; }
+/* A link starts on a new line with its icon rather than leaving the icon alone at the end of a line. */
+.pub-venue a, .related a { display: inline-block; }
+
+/* Text for screen readers only (the name of a service shown as an icon). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Language link, last in the menu, set apart. */
 .nav-list .lang { padding-left: 1.25rem; border-left: 1px solid #e2e2de; }
 

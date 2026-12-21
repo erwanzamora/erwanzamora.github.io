@@ -44,7 +44,8 @@ for (const f of html) {
   }
   for (const [, url] of text.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|data:|\/\/)/.test(url)) continue;
-    const [pathPart, hash] = url.split('#');
+    const [beforeHash, hash] = url.split('#');
+    const pathPart = beforeHash.split('?')[0];
     const target = pathPart === '' ? f : resolve(f, pathPart);
     if (target === null || !existsSync(join(DIST, target))) {
       errors.push(`${f}: broken link ${url}`);

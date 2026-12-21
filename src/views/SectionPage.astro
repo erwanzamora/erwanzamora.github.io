@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Project from '../components/Project.astro';
+import Icon from '../components/Icon.astro';
+import { iconFor } from '../lib/icons';
 import type { Section } from '../lib/sections';
 import { type Lang, UI, localise } from '../lib/i18n';
 
@@ -31,7 +33,7 @@ const title = t[section.label];
               <p class="pub-venue">{[c.institution, c.level, c.year, c.hours, c.role].filter(Boolean).join(' · ')}</p>
               {c.description && <p>{c.description}</p>}
               {c.links.length > 0 && (
-                <p class="related">{c.links.map((link, i) => <Fragment>{i > 0 && ' · '}<a href={link.href}>{link.label}</a></Fragment>)}</p>
+                <p class="related">{c.links.map((link, i) => <Fragment>{i > 0 && ' · '}<a href={link.href}><Icon name={iconFor(link.href)} />{link.label}</a></Fragment>)}</p>
               )}
             </li>
           );

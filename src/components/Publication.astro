@@ -2,6 +2,8 @@
 import type { Author } from '../lib/bibliography';
 import { sameName } from '../lib/bibliography';
 import { type Lang, UI } from '../lib/i18n';
+import Icon from './Icon.astro';
+import { iconFor } from '../lib/icons';
 
 interface Props {
   /** BibTeX key. */
@@ -60,8 +62,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           {data.venue && <cite>{data.venue}</cite>}{details && ` ${details}`}{data.venue && ', '}{data.year}
         </Fragment>}
     {/* The full address is the link text: readable by every screen reader, old or new (Crossref display guideline). */}
-    {data.doi && <Fragment> · <a class="doi" href={`https://doi.org/${data.doi}`}>https://doi.org/{data.doi}</a></Fragment>}
-    {data.url && <Fragment> · <a class="doi" href={data.url}>{data.url}</a></Fragment>}
-    {' · '}<a href={`${base}/publications/${id}.bib`}>BibTeX</a>
+    {data.doi && <Fragment> · <a class="doi" href={`https://doi.org/${data.doi}`}><Icon name="doi" />https://doi.org/{data.doi}</a></Fragment>}
+    {data.url && <Fragment> · <a class="doi" href={data.url}><Icon name={iconFor(data.url)} />{data.url}</a></Fragment>}
+    {' · '}<a href={`${base}/publications/${id}.bib`}><Icon name="cite" />BibTeX</a>
   </p>
 </li>

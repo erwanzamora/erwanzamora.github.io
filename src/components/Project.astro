@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { getEntries } from 'astro:content';
 import { type Lang, UI, url, localise } from '../lib/i18n';
+import Icon from './Icon.astro';
+import { iconFor } from '../lib/icons';
 
 interface Props {
   entry: CollectionEntry<'research' | 'pedagogy' | 'sideProjects'>;
@@ -40,7 +42,7 @@ const field = (text: string) => (text.startsWith('TODO') ? 'todo' : undefined);
   )}
   {data.links.length > 0 && (
     <p class="related">
-      {data.links.map((link, i) => <Fragment>{i > 0 && ' · '}<a href={link.href}>{link.label}</a></Fragment>)}
+      {data.links.map((link, i) => <Fragment>{i > 0 && ' · '}<a href={link.href}><Icon name={iconFor(link.href)} />{link.label}</a></Fragment>)}
     </p>
   )}
 </article>

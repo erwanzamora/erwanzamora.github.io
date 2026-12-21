@@ -2,6 +2,8 @@
 import { getCollection, getEntry, getEntries, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Publication from '../components/Publication.astro';
+import Icon from '../components/Icon.astro';
+import { iconFor } from '../lib/icons';
 import { type Lang, UI, url, localise } from '../lib/i18n';
 
 interface Props {
@@ -28,11 +30,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <h1 id="intro-title">{p.name}</h1>
     <p class="role">{p.role}</p>
     <ul class="contact" role="list" aria-label={t.links}>
-      {p.email && <li>{t.email} {p.email}</li>}
-      {p.orcid && <li><a href={`https://orcid.org/${p.orcid}`}>ORCID {p.orcid}</a></li>}
-      {p.gitlab && <li><a href={`https://gitlab.com/${p.gitlab}`}>GitLab {p.gitlab}</a></li>}
-      {p.github && <li><a href={`https://github.com/${p.github}`}>GitHub {p.github}</a></li>}
-      {p.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      {/* The icon stands for the name of the service, which stays readable for screen readers. */}
+      {p.email && <li><Icon name="mail" /><span class="sr-only">{t.email} </span>{p.email}</li>}
+      {p.orcid && <li><a href={`https://orcid.org/${p.orcid}`}><Icon name="orcid" /><span class="sr-only">ORCID </span>{p.orcid}</a></li>}
+      {p.gitlab && <li><a href={`https://gitlab.com/${p.gitlab}`}><Icon name="gitlab" /><span class="sr-only">GitLab </span>{p.gitlab}</a></li>}
+      {p.github && <li><a href={`https://github.com/${p.github}`}><Icon name="github" /><span class="sr-only">GitHub </span>{p.github}</a></li>}
+      {p.links.map((link) => <li><a href={link.href}><Icon name={iconFor(link.href)} />{link.label}</a></li>)}
     </ul>
     <Content />
   </section>

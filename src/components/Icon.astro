@@ -1,0 +1,15 @@
+---
+// Small inline icons, decorative (the text next to them says the same thing).
+// ORCID, GitLab, GitHub and DOI marks: Simple Icons 16.40.0, CC0. The others are drawn here;
+// the open padlock is the open-access symbol, used for HAL and other open archives.
+import { ICONS, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+const icon = ICONS[name];
+const flag = name.startsWith('flag-');
+---
+<svg class={flag ? 'icon flag' : 'icon'} viewBox={icon.viewBox} width={flag ? 24 : 16} height="16" aria-hidden="true" focusable="false" set:html={icon.body} />
