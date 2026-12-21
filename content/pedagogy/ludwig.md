@@ -8,7 +8,8 @@ method: A single-buffer D3Q19 lattice Boltzmann kernel. The flow stays on one GP
 result: On an NVIDIA A100, the interactive case (3.4 × 10⁷ nodes) runs at 9.7 GLUPS in single precision, and at 8.8 GLUPS while streaming 1920 × 1080 3D frames at 13 frames per second; a command reaches the GPU 37 ms after its reception on average. Interactivity is limited by the flow speed, not by rendering or the network; one convective time per wall-clock second is reached up to about 3 × 10⁷ nodes.
 publications:
   - zamoramedina2026pedagogical
-links:
-  - label: Source code (GitLab)
-    href: https://gitlab.com/erwanzamora/interactivelbm
+# The repository is not public yet (GitLab asks to sign in). Uncomment once it is.
+# links:
+#   - label: Source code (GitLab)
+#     href: https://gitlab.com/erwanzamora/interactivelbm
 ---
