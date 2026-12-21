@@ -11,11 +11,13 @@ interface Props {
   description: string;
   /** False for pages that should not be indexed (404, previews). */
   indexed?: boolean;
+  /** The whole width of the window (the simulation). */
+  wide?: boolean;
   /** False for a page that exists in one file for both languages (404). */
   translated?: boolean;
 }
 
-const { lang, title, description, indexed = true, translated = true } = Astro.props;
+const { lang, title, description, indexed = true, wide = false, translated = true } = Astro.props;
 const t = UI[lang];
 const profile = (await getEntry('profile', 'profile'))!.data;
 
@@ -29,9 +31,11 @@ const nav = [
   { label: t.publications, path: '/publications/' },
   { label: t.pedagogy, path: '/pedagogy/' },
   { label: t.sideProjects, path: '/side-projects/' },
+  { label: t.simulation, path: '/simulation/' },
 ];
 const visible = await visibleSections();
-const menu = nav.filter((item) => item.path === '/publications/' || visible.has(item.path.slice(1, -1)));
+const always = ['/publications/', '/simulation/'];
+const menu = nav.filter((item) => always.includes(item.path) || visible.has(item.path.slice(1, -1)));
 // Absolute addresses for link previews and search engines (Astro.site comes from astro.config.mjs).
 const absolute = (href: string) => Astro.site && new URL(href, Astro.site).href;
 const shareImage = absolute(`${base}/share.png`);
@@ -85,7 +89,7 @@ const robots = indexed ? 'noai, noimageai' : 'noindex, noai, noimageai';
   </header>
 
   {/* tabindex="-1": some old engines only move keyboard focus to a skip-link target that is focusable */}
-  <main id="content" class="wrap" tabindex="-1">
+  <main id="content" class={wide ? "wrap wide" : "wrap"} tabindex="-1">
     <slot />
   </main>
 

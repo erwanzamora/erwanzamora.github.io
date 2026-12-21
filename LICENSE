@@ -2,9 +2,9 @@ Copyright (c) 2026 Erwan Zamora Medina
 
 This repository contains two kinds of material, under different terms.
 
-1. Website template: the code (src/, scripts/, public/styles.css, public/simulation/,
-   configuration and workflow files). Released under the MIT License below. You may
-   reuse it for your own site; replace all of the content listed in 2.
+1. Website template: the code (src/, scripts/, public/styles.css, configuration and
+   workflow files). Released under the MIT License below. You may reuse it for your
+   own site; replace all of the content listed in 2 and 3.
 
 2. Content: everything in content/ (texts, profile, projects, publication list, talks),
    public/media/, public/share.png, public/favicon.ico, and the text and images of the published site.
@@ -13,6 +13,10 @@ This repository contains two kinds of material, under different terms.
    content to train artificial intelligence systems, is expressly reserved (Article 4
    of Directive (EU) 2019/790; Article L. 122-5-3 of the French Intellectual Property
    Code).
+
+3. LUDWIG: public/simulation/ludwig.js and ludwig.wasm, the browser build of the
+   LUDWIG solver and viewer. Copyright (c) 2026 Erwan Zamora Medina, Noureddine Taibi,
+   Cnam. All rights reserved; not covered by the MIT License below.
 
 MIT License (applies to part 1 only)
 

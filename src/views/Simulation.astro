@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { type Lang } from '../lib/i18n';
-import { FLOW, BODY, FIELDS, COLOUR_MAPS, TEXT, type Param } from '../lib/simulation';
+import { TEXT } from '../lib/simulation';
 
 interface Props {
   lang: Lang;
@@ -10,87 +10,67 @@ interface Props {
 const { lang } = Astro.props;
 const t = TEXT[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const groups: { id: string; legend: string; params: Param[] }[] = [
-  { id: 'flow', legend: t.flow, params: FLOW },
-  { id: 'body', legend: t.body, params: BODY },
-];
 ---
-<Base lang={lang} title={t.title} description={t.description} indexed={false}>
+<Base lang={lang} title={t.title} description={t.description} indexed={false} wide>
   <h1>{t.title}</h1>
-  <p class="lead">{t.preview}</p>
+  <p class="lead">{t.lead}</p>
   <noscript><p class="sim-note">{t.needsJs}</p></noscript>
 
-  {/* Disabled until viewer.js runs: without JavaScript the page stays a description. */}
-  <div class="sim" id="sim" data-play={t.play} data-pause={t.pause} data-status={t.status} data-diverging={FIELDS.filter((f) => f.diverging).map((f) => f.id).join(' ')}>
-    <figure class="sim-view">
-      <canvas id="sim-flow" width="800" height="400" role="img" aria-label={t.view}></canvas>
-      <canvas id="sim-legend" width="800" height="16" aria-hidden="true"></canvas>
-      <figcaption class="sim-legend-labels"><span id="sim-legend-min">0</span> <span id="sim-legend-max">1</span></figcaption>
-    </figure>
-    <p class="sim-status" id="sim-status" role="status">{t.status}</p>
-
-    <fieldset class="sim-run" disabled>
-      <legend>{t.run}</legend>
-      <button type="button" data-command="play">{t.play}</button>
-      <button type="button" data-command="step">{t.step}</button>
-      <button type="button" data-command="reset">{t.reset}</button>
-      <button type="button" data-command="snapshot">{t.snapshot}</button>
-    </fieldset>
-
-    <div class="sim-panels">
-      {groups.map((g) => (
-        <fieldset disabled>
-          <legend>{g.legend}</legend>
-          {g.params.map((p) => (
-            <p class="sim-param">
-              <label for={`sim-${p.id}`}>{p.label[lang]}</label>
-              <input type="range" id={`sim-${p.id}`} name={p.id} min={p.min} max={p.max} step={p.step} value={p.value} data-unit={p.unit ?? ''}>
-              <output for={`sim-${p.id}`} id={`sim-${p.id}-value`}>{p.value}{p.unit}</output>
-            </p>
-          ))}
-        </fieldset>
-      ))}
-
-      <fieldset disabled>
-        <legend>{t.display}</legend>
-        <p class="sim-param">
-          <label for="sim-field">{t.field}</label>
-          <select id="sim-field" name="field">
-            {FIELDS.map((f) => <option value={f.id}>{f.label[lang]}</option>)}
-          </select>
-        </p>
-        <p class="sim-param">
-          <label for="sim-cmap">{t.colourMap}</label>
-          <select id="sim-cmap" name="cmap">
-            {COLOUR_MAPS.map((c) => <option value={c.id}>{c.label[lang]}</option>)}
-          </select>
-        </p>
-        <p class="sim-param sim-check">
-          <input type="checkbox" id="sim-auto" name="auto" checked>
-          <label for="sim-auto">{t.auto}</label>
-        </p>
-        <p class="sim-param">
-          <label for="sim-min">{t.min}</label>
-          <input type="number" id="sim-min" name="min" value="0" step="any" disabled>
-        </p>
-        <p class="sim-param">
-          <label for="sim-max">{t.max}</label>
-          <input type="number" id="sim-max" name="max" value="1" step="any" disabled>
-        </p>
-      </fieldset>
+  {/* The viewer (Dear ImGui) draws into #canvas and takes the size of #ludwig. Nothing is
+      downloaded before the button: the solver runs the GPU as long as the page is open. */}
+  <div class="ludwig" id="ludwig" data-src={`${base}/simulation/ludwig.js`}
+       data-loading={t.loading} data-unsupported={t.unsupported} data-failed={t.failed}>
+    <canvas id="canvas" tabindex="-1"></canvas>
+    <div class="ludwig-start" id="ludwig-start">
+      <p class="ludwig-name">LUDWIG</p>
+      <button type="button" id="ludwig-run">{t.start}</button>
+      <p class="ludwig-note" id="ludwig-note" role="status">{t.weight}</p>
     </div>
-
-    <section class="sim-forces" aria-labelledby="sim-forces-title">
-      <h2 class="section-title" id="sim-forces-title">{t.forces}</h2>
-      <canvas id="sim-plot" width="800" height="200" role="img" aria-label={t.forcesPlot}></canvas>
-      <table>
-        <thead><tr><th scope="col">{t.quantity}</th><th scope="col">{t.mean}</th><th scope="col">{t.rms}</th><th scope="col">{t.strouhal}</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">{t.drag}, C<sub>D</sub></th><td id="sim-cd-mean">–</td><td id="sim-cd-rms">–</td><td id="sim-cd-st">–</td></tr>
-          <tr><th scope="row">{t.lift}, C<sub>L</sub></th><td id="sim-cl-mean">–</td><td id="sim-cl-rms">–</td><td id="sim-cl-st">–</td></tr>
-        </tbody>
-      </table>
-    </section>
   </div>
-  <script is:inline src={`${base}/simulation/viewer.js`} defer></script>
+
+  <div class="credits">
+    {t.credits.map((line) => <p>{line}</p>)}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var box = document.getElementById('ludwig');
+      var start = document.getElementById('ludwig-start');
+      var button = document.getElementById('ludwig-run');
+      var note = document.getElementById('ludwig-note');
+      var canvas = document.getElementById('canvas');
+      // The populations live in float textures that the solver renders into.
+      function supported() {
+        try {
+          var gl = document.createElement('canvas').getContext('webgl2');
+          return !!(gl && gl.getExtension('EXT_color_buffer_float'));
+        } catch (e) {
+          return false;
+        }
+      }
+      if (!supported()) {
+        button.disabled = true;
+        note.textContent = box.getAttribute('data-unsupported');
+        return;
+      }
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        note.textContent = box.getAttribute('data-loading');
+        window.Module = {
+          canvas: canvas,
+          onRuntimeInitialized: function () {
+            start.parentNode.removeChild(start);
+            canvas.focus();
+          }
+        };
+        var script = document.createElement('script');
+        script.src = box.getAttribute('data-src');
+        script.onerror = function () {
+          note.textContent = box.getAttribute('data-failed');
+          button.disabled = false;
+        };
+        document.body.appendChild(script);
+      });
+    })();
+  </script>
 </Base>
