@@ -237,7 +237,9 @@ main.wide { max-width: none; }
   margin: 1.5rem 0 1rem;
   background: #131518;
 }
-.ludwig canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+/* The viewer takes the fingers (pinch, pan) only once it runs: before, a swipe scrolls the page. */
+.ludwig canvas { display: block; width: 100%; height: 100%; outline: none; }
+.ludwig.running canvas { touch-action: none; }
 .ludwig-start {
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
@@ -252,7 +254,8 @@ main.wide { max-width: none; }
 .ludwig-name { margin: 0 0 1rem; font-size: 2rem; font-weight: 700; letter-spacing: 0.08em; }
 .ludwig-start button { padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer; }
 .ludwig-note { max-width: 32rem; margin: 1rem auto 0; padding: 0 1rem; color: #a4a9b1; background: #131518; font-size: 0.9rem; }
-.credits p { margin: 0.25rem 0; color: #555a62; font-size: 0.875rem; }
+.credits { margin-top: 0.75rem; }
+.credits p { margin: 0.15rem 0; color: #555a62; font-size: 0.875rem; }
 
 /* Dark theme, for engines that know the preference. */
 @media (prefers-color-scheme: dark) {
