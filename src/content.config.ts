@@ -15,6 +15,12 @@ const profile = defineCollection({
     // Usernames, without the leading @.
     gitlab: z.string().optional(),
     github: z.string().optional(),
+    // Other profiles (HAL, Google Scholar, personal site…), shown after GitHub.
+    links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
+    // Optional portrait in public/; width and height in pixels of the file.
+    photo: z.object({ src: z.string(), alt: z.string(), width: z.number().int(), height: z.number().int() }).optional(),
+    // Optional licence for the site's text, shown in the footer.
+    license: z.object({ label: z.string(), href: z.string().url() }).optional(),
     bibName: z.string(),
     interests: z.array(z.string()),
     selected: z.array(z.string()),
@@ -36,13 +42,13 @@ const project = z.object({
   draft: z.boolean().default(false),
 });
 
-// Files starting with "_" (templates) are ignored.
-const research = defineCollection({ loader: glob({ pattern: '[!_]*.md', base: './content/research' }), schema: project });
-const pedagogy = defineCollection({ loader: glob({ pattern: '[!_]*.md', base: './content/pedagogy' }), schema: project });
-const sideProjects = defineCollection({ loader: glob({ pattern: '[!_]*.md', base: './content/side-projects' }), schema: project });
+// Templates (_template.md) are loaded as drafts: the schema keeps them valid and they never show.
+const research = defineCollection({ loader: glob({ pattern: '*.md', base: './content/research' }), schema: project });
+const pedagogy = defineCollection({ loader: glob({ pattern: '*.md', base: './content/pedagogy' }), schema: project });
+const sideProjects = defineCollection({ loader: glob({ pattern: '*.md', base: './content/side-projects' }), schema: project });
 
 const courses = defineCollection({
-  loader: glob({ pattern: '[!_]*.md', base: './content/courses' }),
+  loader: glob({ pattern: '*.md', base: './content/courses' }),
   schema: z.object({
     title: z.string(),
     institution: z.string(),

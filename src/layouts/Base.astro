@@ -1,13 +1,16 @@
 ---
 import { getEntry } from 'astro:content';
-import { SECTIONS, sectionContent } from '../lib/sections';
+import { visibleSections } from '../lib/sections';
+import { lastUpdated } from '../lib/site';
 
 interface Props {
   title?: string;
   description: string;
+  /** False for pages that should not be indexed (404). */
+  indexed?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, indexed = true } = Astro.props;
 const profile = (await getEntry('profile', 'profile'))!.data;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -20,13 +23,12 @@ const nav = [
   { label: 'Pedagogy', path: '/pedagogy/' },
   { label: 'Side Projects', path: '/side-projects/' },
 ];
-const empty = new Set<string>();
-for (const section of SECTIONS) {
-  const { entries, courses } = await sectionContent(section);
-  if (entries.length + courses.length === 0) empty.add(`/${section.slug}/`);
-}
-const menu = nav.filter((item) => !empty.has(item.path));
-const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const visible = await visibleSections();
+const menu = nav.filter((item) => item.path === '/publications/' || visible.has(item.path.slice(1, -1)));
+const updated = lastUpdated.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Absolute addresses for link previews and search engines (Astro.site comes from astro.config.mjs).
+const pageUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = Astro.site && new URL(href('/share.png'), Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -36,6 +38,17 @@ const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'n
   <meta name="color-scheme" content="light dark">
   <title>{title ? `${title} · ${profile.name}` : profile.name}</title>
   <meta name="description" content={description}>
+  {indexed ? pageUrl && <link rel="canonical" href={pageUrl}> : <meta name="robots" content="noindex">}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={profile.name}>
+  <meta property="og:title" content={title ?? profile.name}>
+  <meta property="og:description" content={description}>
+  {indexed && pageUrl && <meta property="og:url" content={pageUrl}>}
+  {shareImage && <meta property="og:image" content={shareImage}>}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={`${profile.name}: lattice Boltzmann methods on GPU for real-time aerodynamics`}>
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href={href('/favicon.ico')}>
   <link rel="stylesheet" href={href('/styles.css')}>
 </head>
@@ -62,7 +75,7 @@ const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'n
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© {new Date().getFullYear()} {profile.name} · Last updated {updated}</p>
+      <p>© {lastUpdated.getUTCFullYear()} {profile.name} · Last updated {updated}{profile.license && <Fragment> · Content licensed under <a href={profile.license.href}>{profile.license.label}</a></Fragment>}</p>
     </div>
   </footer>
 </body>

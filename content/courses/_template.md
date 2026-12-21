@@ -1,5 +1,6 @@
 ---
-# Copy this file without the leading "_" (e.g. fluid-mechanics-2027.md) to add a course.
+# Copy this file without the leading "_" (e.g. fluid-mechanics-2027.md) and delete the
+# draft line to add a course.
 title: Course title
 institution: University or school
 level: e.g. MSc 1st year
@@ -12,5 +13,5 @@ links:
   - label: Course material
     href: https://example.org/replace-me
 order: 1
-# draft: true keeps it off the site.
+draft: true
 ---

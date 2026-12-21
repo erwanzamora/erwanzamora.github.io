@@ -15,6 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base description={`${p.name}: ${p.role}. ${p.interests.join(', ')}.`}>
   <section class="intro" aria-labelledby="intro-title">
+    {p.photo && <img class="photo" src={`${base}/${p.photo.src.replace(/^\//, '')}`} alt={p.photo.alt} width={p.photo.width} height={p.photo.height}>}
     <h1 id="intro-title">{p.name}</h1>
     <p class="role">{p.role}</p>
     <ul class="contact" role="list" aria-label="Links">
@@ -22,6 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       {p.orcid && <li><a href={`https://orcid.org/${p.orcid}`}>ORCID {p.orcid}</a></li>}
       {p.gitlab && <li><a href={`https://gitlab.com/${p.gitlab}`}>GitLab {p.gitlab}</a></li>}
       {p.github && <li><a href={`https://github.com/${p.github}`}>GitHub {p.github}</a></li>}
+      {p.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
     </ul>
     <Content />
   </section>

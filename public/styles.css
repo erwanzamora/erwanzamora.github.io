@@ -199,3 +199,16 @@ section { margin-top: 2.75rem; }
   .tags li { background: #1e2227; }
   .todo { background: #4d3f0a; color: #fff6d6; }
 }
+
+/* Optional portrait on the home page (profile.md, photo). */
+.photo { display: block; width: 7rem; height: auto; margin: 0 0 1.25rem; border-radius: 50%; }
+
+/* Paper: black on white, no menu, external addresses written out. */
+@media print {
+  * { color: #000 !important; background: transparent !important; }
+  .skip-link, .site-header nav { display: none; }
+  main a[href^="http"]:after { content: " <" attr(href) ">"; font-size: 0.85em; word-wrap: break-word; }
+  main a.doi:after { content: ""; }
+  .project, .pubs li { page-break-inside: avoid; }
+  .tags li { border: 1px solid #000; }
+}
