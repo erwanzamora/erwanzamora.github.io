@@ -5,7 +5,7 @@ export const TEXT = {
   en: {
     title: '2D simulation',
     description: 'LUDWIG in the browser: an interactive two-dimensional lattice Boltzmann simulation running on your graphics card.',
-    lead: 'LUDWIG, the interactive lattice Boltzmann solver of my thesis, running on your graphics card through WebGL2: the flow past a cylinder, with its drag and lift plotted live. The speed depends on your device.',
+    lead: 'LUDWIG, the interactive lattice Boltzmann solver of my thesis, running on your graphics card through WebGL2: the flow past two cylinders in tandem, the second hidden inside the first until you drag “Obstacle X”, with their drag and lift plotted live. The speed depends on your device.',
     start: 'Start the simulation',
     canvasLabel: 'LUDWIG, interactive simulation',
     weight: 'About 1 MB to download. For current browsers on computers, tablets and phones.',
@@ -22,7 +22,7 @@ export const TEXT = {
   fr: {
     title: 'Simulation 2D',
     description: 'LUDWIG dans le navigateur : une simulation de Boltzmann sur réseau bidimensionnelle et interactive, calculée par votre carte graphique.',
-    lead: 'LUDWIG, le solveur de Boltzmann sur réseau interactif de ma thèse, calculé par votre carte graphique grâce à WebGL2 : l’écoulement autour d’un cylindre, avec sa traînée et sa portance tracées en direct. La vitesse dépend de votre appareil.',
+    lead: 'LUDWIG, le solveur de Boltzmann sur réseau interactif de ma thèse, calculé par votre carte graphique grâce à WebGL2 : l’écoulement autour de deux cylindres en tandem, le second caché dans le premier jusqu’à ce que vous déplaciez « Obstacle X », avec leur traînée et leur portance tracées en direct. La vitesse dépend de votre appareil.',
     start: 'Lancer la simulation',
     canvasLabel: 'LUDWIG, simulation interactive',
     weight: 'Environ 1 Mo à télécharger. Pour les navigateurs récents, sur ordinateur, tablette et téléphone.',
