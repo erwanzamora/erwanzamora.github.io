@@ -254,6 +254,15 @@ main.wide { max-width: none; }
 .ludwig-name { margin: 0 0 1rem; font-size: 2rem; font-weight: 700; letter-spacing: 0.08em; }
 .ludwig-start button { padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer; }
 .ludwig-note { max-width: 32rem; margin: 1rem auto 0; padding: 0 1rem; color: #a4a9b1; background: #131518; font-size: 0.9rem; }
+/* The WebGL context was lost (or the download failed after the start): a reload offer. */
+.ludwig-lost { display: none; }
+.ludwig.lost .ludwig-lost {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  padding: 0 1.5rem; text-align: center; color: #e6e7e9; background: #131518;
+}
+.ludwig-lost p { max-width: 28rem; margin: 0 0 1rem; }
+.ludwig-lost button { padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer; }
 /* A phone held upright: a message to turn it, over the box, before and while the viewer
    runs. The stylesheet alone shows it (no orientation sensor, no permission to ask). */
 .ludwig-rotate { display: none; }

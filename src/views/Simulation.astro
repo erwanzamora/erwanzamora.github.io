@@ -41,6 +41,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </svg>
       <p>{t.rotate}</p>
     </div>
+    {/* The browser can drop the WebGL context (a phone after an app switch): the solver's
+        float textures are gone with it, so the page offers a reload. */}
+    <div class="ludwig-lost" id="ludwig-lost">
+      <p>{t.lost}</p>
+      <button type="button" id="ludwig-reload">{t.reload}</button>
+    </div>
   </div>
 
   <script is:inline>
@@ -50,6 +56,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       var button = document.getElementById('ludwig-run');
       var note = document.getElementById('ludwig-note');
       var canvas = document.getElementById('canvas');
+      document.getElementById('ludwig-reload').addEventListener('click', function () {
+        window.location.reload();
+      });
+      canvas.addEventListener('webglcontextlost', function () {
+        if (box.className.indexOf(' lost') < 0) box.className += ' lost';
+      }, false);
       // The populations live in float textures that the solver renders into.
       // The test context is released at once: browsers keep few WebGL contexts alive.
       function supported() {
@@ -76,20 +88,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       button.addEventListener('click', function () {
         button.disabled = true;
         note.textContent = box.getAttribute('data-loading');
+        // A failed download (of ludwig.js, or of ludwig.wasm, which ludwig.js fetches) or
+        // an abort: the button comes back before the start, the reload offer after it.
+        function failed() {
+          if (start.parentNode) {
+            note.textContent = box.getAttribute('data-failed');
+            button.disabled = false;
+          } else if (box.className.indexOf(' lost') < 0) {
+            box.className += ' lost';
+          }
+        }
         window.Module = {
           canvas: canvas,
           onRuntimeInitialized: function () {
             start.parentNode.removeChild(start);
             box.className += ' running';
             canvas.focus();
-          }
+          },
+          onAbort: failed
         };
         var script = document.createElement('script');
         script.src = box.getAttribute('data-src');
-        script.onerror = function () {
-          note.textContent = box.getAttribute('data-failed');
-          button.disabled = false;
-        };
+        script.onerror = failed;
         document.body.appendChild(script);
       });
     })();
