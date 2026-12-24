@@ -62,6 +62,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       canvas.addEventListener('webglcontextlost', function () {
         if (box.className.indexOf(' lost') < 0) box.className += ' lost';
       }, false);
+      // The right button pans the view and resets the sliders: no browser menu over them.
+      canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       // The populations live in float textures that the solver renders into.
       // The test context is released at once: browsers keep few WebGL contexts alive.
       function supported() {
@@ -80,14 +82,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         return;
       }
       button.disabled = false;
-      // The viewer takes every key while the canvas has the focus; Tab still moves the
-      // focus on through the page (it is stopped here, before it reaches the viewer).
+      // The viewer takes every key while the canvas has the focus, and cancels what the
+      // browser does with it. The browser keeps its own, stopped here before they reach the
+      // viewer: Tab (the focus moves on through the page), F1 to F12, Page Up and Down, and
+      // Ctrl or Cmd with a character, but for the viewer's screenshot (S) and the editing
+      // of its number fields (A, C, V, X, Y, Z).
       window.addEventListener('keydown', function (e) {
-        if (e.key === 'Tab' && document.activeElement === canvas) e.stopImmediatePropagation();
+        if (document.activeElement !== canvas) return;
+        if (/^(Tab|F\d+|PageUp|PageDown)$/.test(e.key) ||
+            ((e.ctrlKey || e.metaKey) && e.key.length === 1 && !/[sacvxyz]/i.test(e.key))) {
+          e.stopImmediatePropagation();
+        }
       }, true);
+      var loaded = false;   // ludwig.js ran: it cannot run twice in one page
       button.addEventListener('click', function () {
         button.disabled = true;
         note.textContent = box.getAttribute('data-loading');
+        if (loaded) {
+          window.location.reload();
+          return;
+        }
         // A failed download (of ludwig.js, or of ludwig.wasm, which ludwig.js fetches) or
         // an abort: the button comes back before the start, the reload offer after it.
         function failed() {
@@ -109,6 +123,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         };
         var script = document.createElement('script');
         script.src = box.getAttribute('data-src');
+        script.onload = function () { loaded = true; };
         script.onerror = failed;
         document.body.appendChild(script);
       });
