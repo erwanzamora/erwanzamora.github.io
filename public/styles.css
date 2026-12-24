@@ -254,6 +254,24 @@ main.wide { max-width: none; }
 .ludwig-name { margin: 0 0 1rem; font-size: 2rem; font-weight: 700; letter-spacing: 0.08em; }
 .ludwig-start button { padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer; }
 .ludwig-note { max-width: 32rem; margin: 1rem auto 0; padding: 0 1rem; color: #a4a9b1; background: #131518; font-size: 0.9rem; }
+/* A phone held upright: a message to turn it, over the box, before and while the viewer
+   runs. The stylesheet alone shows it (no orientation sensor, no permission to ask). */
+.ludwig-rotate { display: none; }
+@media (orientation: portrait) and (hover: none) and (pointer: coarse) and (max-width: 37.5em) {
+  .ludwig-rotate {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    padding: 0 1.5rem; text-align: center; color: #e6e7e9; background: #131518;
+  }
+  .ludwig-rotate p { max-width: 20rem; margin: 1rem 0 0; }
+  .ludwig-rotate-icon { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .ludwig-rotate-icon .ghost { opacity: 0.45; }
+}
+/* A phone held sideways: the box takes the screen's height, so that the whole viewer
+   shows (the canvas takes the touches, which cannot scroll the page). */
+@media (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-height: 37.5em) {
+  .ludwig { height: 100vh; height: 100dvh; min-height: 0; margin: 0.5rem 0; }
+}
 .credits { margin-top: 0.75rem; }
 .credits p { margin: 0.15rem 0; color: #555a62; font-size: 0.875rem; }
 
